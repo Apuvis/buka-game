@@ -1,0 +1,194 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Dialogue/dialogue_box.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_outer"]
+bg_color = Color(0.22, 0.13, 0.08, 0.98)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.1, 0.05, 0.02, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 14
+shadow_offset = Vector2(0, 6)
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inner_trim"]
+bg_color = Color(0.35, 0.21, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.64, 0.43, 0.22, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_parchment"]
+bg_color = Color(0.88, 0.79, 0.63, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.26, 0.15, 0.08, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+content_margin_left = 22.0
+content_margin_top = 16.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_portrait_bay"]
+bg_color = Color(0.28, 0.16, 0.09, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.18, 0.1, 0.05, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nameplate"]
+bg_color = Color(0.11, 0.19, 0.3, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.67, 0.29, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+
+[node name="DialogueBox" type="CanvasLayer"]
+process_mode = 3
+layer = 15
+visible = false
+script = ExtResource("1_script")
+
+[node name="RootControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BottomCenter" type="MarginContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -238.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 90
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 90
+theme_override_constants/margin_bottom = 20
+
+[node name="OuterFrame" type="PanelContainer" parent="RootControl/BottomCenter"]
+custom_minimum_size = Vector2(0, 210)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_outer")
+
+[node name="InnerTrim" type="PanelContainer" parent="RootControl/BottomCenter/OuterFrame"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_inner_trim")
+
+[node name="SplitHBox" type="HBoxContainer" parent="RootControl/BottomCenter/OuterFrame/InnerTrim"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TextWell" type="PanelContainer" parent="RootControl/BottomCenter/OuterFrame/InnerTrim/SplitHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_parchment")
+
+[node name="TextVBox" type="VBoxContainer" parent="RootControl/BottomCenter/OuterFrame/InnerTrim/SplitHBox/TextWell"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DialogueText" type="RichTextLabel" parent="RootControl/BottomCenter/OuterFrame/InnerTrim/SplitHBox/TextWell/TextVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.16, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 23
+bbcode_enabled = true
+text = ""
+scroll_active = false
+
+[node name="ContinueHint" type="Label" parent="RootControl/BottomCenter/OuterFrame/InnerTrim/SplitHBox/TextWell/TextVBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54, 0.19, 0.1, 1)
+theme_override_font_sizes/font_size = 15
+text = "▼  Devam"
+horizontal_alignment = 2
+
+[node name="Divider" type="ColorRect" parent="RootControl/BottomCenter/OuterFrame/InnerTrim/SplitHBox"]
+custom_minimum_size = Vector2(4, 0)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.16, 0.09, 0.04, 1)
+
+[node name="PortraitBay" type="PanelContainer" parent="RootControl/BottomCenter/OuterFrame/InnerTrim/SplitHBox"]
+custom_minimum_size = Vector2(188, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_portrait_bay")
+
+[node name="PortraitVBox" type="VBoxContainer" parent="RootControl/BottomCenter/OuterFrame/InnerTrim/SplitHBox/PortraitBay"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PortraitTexture" type="TextureRect" parent="RootControl/BottomCenter/OuterFrame/InnerTrim/SplitHBox/PortraitBay/PortraitVBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(132, 132)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NamePlaque" type="PanelContainer" parent="RootControl/BottomCenter/OuterFrame/InnerTrim/SplitHBox/PortraitBay/PortraitVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nameplate")
+
+[node name="SpeakerNameLabel" type="Label" parent="RootControl/BottomCenter/OuterFrame/InnerTrim/SplitHBox/PortraitBay/PortraitVBox/NamePlaque"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.92, 0.76, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 17
+text = "Buka"
+horizontal_alignment = 1
+vertical_alignment = 1

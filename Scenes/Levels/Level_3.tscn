@@ -1,0 +1,436 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Core/level_manager.gd" id="1_manager"]
+[ext_resource type="PackedScene" path="res://Scenes/Entities/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://Scenes/Entities/Boss.tscn" id="3_boss"]
+[ext_resource type="PackedScene" path="res://Scenes/Entities/Enemy.tscn" id="4_enemy"]
+[ext_resource type="TileSet" path="res://Resources/TileSets/ForestTileSet.tres" id="5_tileset"]
+[ext_resource type="Script" path="res://Scripts/TileMaps/forest_tilemap_builder.gd" id="6_builder"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/background.png" id="7_bg"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_03_285x329.png" id="8_dead1"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_04_274x322.png" id="9_dead2"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_07_121x316.png" id="10_balbal1"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_08_121x312.png" id="11_balbal2"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_09_127x317.png" id="12_balbal3"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_10_124x310.png" id="13_balbal4"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_11_133x147.png" id="14_grave1"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_12_123x147.png" id="15_grave2"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_15_126x140.png" id="16_grave3"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_16_122x142.png" id="17_grave4"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_20_140x150.png" id="18_cairn1"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_31_143x158.png" id="19_cairn2"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_21_299x117.png" id="20_mist1"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_22_307x120.png" id="21_mist2"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_23_118x72.png" id="22_bones1"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_36_112x66.png" id="23_bones2"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_32_119x331.png" id="24_lamp"]
+
+[sub_resource type="RectangleShape2D" id="Rect_40x860"]
+size = Vector2(40, 860)
+
+[node name="Level_3" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_manager")
+level_number = 3
+level_left = 0
+level_right = 8320
+has_boss_arena = true
+arena_left_x = 6920.0
+arena_right_x = 8280.0
+arena_trigger_x = 7010.0
+arena_floor_y = 540.0
+arena_center = Vector2(7600, 360)
+arena_camera_zoom = Vector2(0.86, 0.86)
+arena_gate_color = Color(0.28, 0.82, 0.42, 0.85)
+checkpoint_positions = Array[Vector2]([Vector2(1460, 480), Vector2(3060, 480), Vector2(4760, 480), Vector2(6560, 480)])
+
+[node name="SkyFallbackLayer" type="CanvasLayer" parent="."]
+layer = -20
+
+[node name="SkyColor" type="ColorRect" parent="SkyFallbackLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.04, 0.06, 0.06, 1)
+
+[node name="GraveyardParallax" type="Parallax2D" parent="."]
+z_index = -100
+scroll_scale = Vector2(0.22, 0.06)
+repeat_size = Vector2(1344, 0)
+repeat_times = 7
+
+[node name="BackgroundSprite" type="Sprite2D" parent="GraveyardParallax"]
+modulate = Color(0.56, 0.58, 0.64, 1)
+texture_filter = 1
+position = Vector2(0, -140)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_bg")
+centered = false
+
+[node name="DarkFogVeil" type="CanvasLayer" parent="."]
+layer = -5
+
+[node name="FogTint" type="ColorRect" parent="DarkFogVeil"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.09, 0.08, 0.18)
+
+[node name="HeavyFog" type="CPUParticles2D" parent="."]
+z_index = 2
+position = Vector2(3900, 505)
+amount = 300
+lifetime = 5.4
+emission_shape = 3
+emission_rect_extents = Vector2(4000, 110)
+direction = Vector2(-1, -0.1)
+spread = 18.0
+gravity = Vector2(-10, -4)
+initial_velocity_min = 14.0
+initial_velocity_max = 38.0
+scale_amount_min = 3.5
+scale_amount_max = 8.0
+color = Color(0.48, 0.62, 0.56, 0.3)
+
+[node name="GraveyardTerrain" type="TileMapLayer" parent="."]
+modulate = Color(0.84, 0.89, 0.86, 1)
+texture_filter = 1
+position = Vector2(0, 28)
+scale = Vector2(0.470588, 0.470588)
+tile_set = ExtResource("5_tileset")
+script = ExtResource("6_builder")
+theme_variant = "LEVEL_3_GRAVEYARD"
+layer_role = "TERRAIN"
+
+[node name="GraveyardPlatforms" type="TileMapLayer" parent="."]
+modulate = Color(0.84, 0.89, 0.86, 1)
+texture_filter = 1
+position = Vector2(0, 48)
+scale = Vector2(0.470588, 0.470588)
+tile_set = ExtResource("5_tileset")
+script = ExtResource("6_builder")
+theme_variant = "LEVEL_3_GRAVEYARD"
+layer_role = "PLATFORMS"
+
+[node name="GraveyardDecor" type="TileMapLayer" parent="."]
+modulate = Color(0.8, 0.85, 0.82, 1)
+z_index = -3
+texture_filter = 1
+position = Vector2(0, 28)
+scale = Vector2(0.470588, 0.470588)
+tile_set = ExtResource("5_tileset")
+collision_enabled = false
+script = ExtResource("6_builder")
+theme_variant = "LEVEL_3_GRAVEYARD"
+layer_role = "DECOR"
+
+[node name="Props" type="Node2D" parent="."]
+modulate = Color(0.82, 0.87, 0.85, 1)
+z_index = -5
+
+[node name="Balbal1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(215, 465)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_balbal1")
+
+[node name="Gravestone1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(360, 503.6)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("14_grave1")
+
+[node name="DeadTree1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(560, 438.7)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("8_dead1")
+
+[node name="Gravestone2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(855, 503.6)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("15_grave2")
+
+[node name="Bones1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(960, 524.2)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("22_bones1")
+
+[node name="Mist1" type="Sprite2D" parent="Props"]
+modulate = Color(0.58, 0.72, 0.68, 0.44)
+texture_filter = 1
+position = Vector2(680, 522)
+scale = Vector2(0.78, 0.55)
+texture = ExtResource("20_mist1")
+
+[node name="Balbal2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(1480, 466)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11_balbal2")
+
+[node name="IronLamp1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(1660, 467.9)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("24_lamp")
+
+[node name="Gravestone3" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(1890, 505.5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("16_grave3")
+
+[node name="Cairn1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(2110, 503.5)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("18_cairn1")
+
+[node name="DeadTree2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(2360, 441)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("9_dead2")
+
+[node name="Mist2" type="Sprite2D" parent="Props"]
+modulate = Color(0.58, 0.72, 0.68, 0.44)
+texture_filter = 1
+position = Vector2(1980, 522)
+scale = Vector2(0.85, 0.55)
+texture = ExtResource("21_mist2")
+
+[node name="Balbal3" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(3090, 464.8)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_balbal3")
+
+[node name="Gravestone4" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(3260, 505)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("17_grave4")
+
+[node name="CrossBones1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(3420, 525.8)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("23_bones2")
+
+[node name="DeadTree3" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(3640, 438.7)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("8_dead1")
+flip_h = true
+
+[node name="Cairn2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(3940, 501.3)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("19_cairn2")
+
+[node name="Mist3" type="Sprite2D" parent="Props"]
+modulate = Color(0.58, 0.72, 0.68, 0.44)
+texture_filter = 1
+position = Vector2(3520, 522)
+scale = Vector2(0.82, 0.55)
+texture = ExtResource("20_mist1")
+
+[node name="Balbal4" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(4810, 466.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_balbal4")
+
+[node name="Gravestone5" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(4990, 503.6)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("14_grave1")
+flip_h = true
+
+[node name="IronLamp2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(5260, 467.9)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("24_lamp")
+
+[node name="Gravestone6" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(5510, 503.6)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("15_grave2")
+
+[node name="DeadTree4" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(5710, 441)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("9_dead2")
+flip_h = true
+
+[node name="Mist4" type="Sprite2D" parent="Props"]
+modulate = Color(0.58, 0.72, 0.68, 0.44)
+texture_filter = 1
+position = Vector2(5340, 522)
+scale = Vector2(0.85, 0.55)
+texture = ExtResource("21_mist2")
+
+[node name="Balbal5" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(6560, 465)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_balbal1")
+flip_h = true
+
+[node name="Gravestone7" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(6740, 505.5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("16_grave3")
+
+[node name="ArenaBalbalLeft" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(7015, 464.8)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("12_balbal3")
+
+[node name="ArenaDeadTreeLeft" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(7165, 438.7)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("8_dead1")
+
+[node name="ArenaGraveMid" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(7360, 503.6)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("15_grave2")
+
+[node name="ArenaBonesMid" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(7465, 525.8)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("23_bones2")
+
+[node name="ArenaBalbalRight" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(7700, 466.5)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("13_balbal4")
+flip_h = true
+
+[node name="ArenaMist" type="Sprite2D" parent="Props"]
+modulate = Color(0.55, 0.72, 0.66, 0.46)
+texture_filter = 1
+position = Vector2(7360, 522)
+scale = Vector2(1.1, 0.58)
+texture = ExtResource("20_mist1")
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(-20, 280)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("Rect_40x860")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(8300, 280)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("Rect_40x860")
+
+[node name="Enemy1" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(640, 510)
+enemy_type = "HORTLAK"
+speed = 74.0
+patrol_range = 170.0
+
+[node name="Enemy2" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(800, 340)
+enemy_type = "KURT_OKCU"
+
+[node name="Enemy3" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(1620, 510)
+enemy_type = "HORTLAK"
+speed = 76.0
+patrol_range = 180.0
+
+[node name="Enemy4" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(2080, 340)
+enemy_type = "KURT_OKCU"
+
+[node name="Enemy5" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(2240, 518)
+enemy_type = "TAMAG_MUHAFIZI"
+
+[node name="Enemy6" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(3220, 510)
+enemy_type = "HORTLAK"
+speed = 78.0
+patrol_range = 180.0
+
+[node name="Enemy7" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(3680, 340)
+enemy_type = "KURT_OKCU"
+
+[node name="Enemy8" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(3860, 518)
+enemy_type = "TAMAG_MUHAFIZI"
+
+[node name="Enemy9" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(4920, 510)
+enemy_type = "HORTLAK"
+speed = 80.0
+patrol_range = 170.0
+
+[node name="Enemy10" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(5400, 340)
+enemy_type = "KURT_OKCU"
+
+[node name="Enemy11" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(5600, 518)
+enemy_type = "KARA_KURT"
+
+[node name="Enemy12" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(6130, 320)
+enemy_type = "KARA_RUH"
+patrol_range = 160.0
+
+[node name="Enemy13" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(6680, 510)
+enemy_type = "HORTLAK"
+speed = 82.0
+patrol_range = 160.0
+
+[node name="Boss" parent="." instance=ExtResource("3_boss")]
+position = Vector2(7980, 492)
+boss_name = "Gulyabani"
+speed = 112.0
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(100, 480)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MapButton" type="Button" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 65.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 18
+text = "Map / Harita"

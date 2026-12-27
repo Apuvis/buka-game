@@ -1,0 +1,249 @@
+[gd_scene format=3 uid="uid://dxf7y8s6aue86"]
+
+[ext_resource type="Texture2D" uid="uid://dhdasa47e5e4e" path="res://Assets/UI/Menus/SettingsBackground.png" id="2_flfri"]
+[ext_resource type="Script" uid="uid://cclny1mfk3nf3" path="res://Scripts/UI/settings_menu.gd" id="2_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.06, 0.08, 0.12, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.85, 0.85, 0.35)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 18
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_track"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.12, 0.16, 0.22, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_grabber_area"]
+bg_color = Color(0, 0.85, 0.85, 1)
+corner_radius_top_left = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.08, 0.11, 0.16, 0.6)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.85, 0.85, 0.25)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0.05, 0.07, 0.1, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.6, 0.6, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.12, 0.16, 0.22, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.85, 0.85, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="Settings" type="Control" unique_id=1166226176]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_script")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1102426581]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_flfri")
+expand_mode = 2
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=535743429]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.06, 0.55)
+
+[node name="CenterContainer" type="CenterContainer" parent="Overlay" unique_id=1485529148]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsPanel" type="PanelContainer" parent="Overlay/CenterContainer" unique_id=1585758436]
+custom_minimum_size = Vector2(720, 560)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="Overlay/CenterContainer/SettingsPanel" unique_id=642754582]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 22
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer" unique_id=1750891659]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer" unique_id=414382273]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 30
+text = "⚙️ AYARLAR / SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer" unique_id=420918506]
+layout_mode = 2
+
+[node name="VolumeGrid" type="GridContainer" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer" unique_id=455925469]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 30
+theme_override_constants/v_separation = 15
+columns = 2
+
+[node name="MasterLabel" type="Label" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer/VolumeGrid" unique_id=188891383]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "🔊 Ana Ses (Master):"
+
+[node name="MasterSlider" type="HSlider" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer/VolumeGrid" unique_id=712786395]
+custom_minimum_size = Vector2(250, 25)
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_track")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_grabber_area")
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="MusicLabel" type="Label" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer/VolumeGrid" unique_id=69374848]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "🎵 Müzik Sesi (Music):"
+
+[node name="MusicSlider" type="HSlider" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer/VolumeGrid" unique_id=85078714]
+custom_minimum_size = Vector2(250, 25)
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_track")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_grabber_area")
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="FullscreenContainer" type="HBoxContainer" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer" unique_id=402791246]
+layout_mode = 2
+alignment = 1
+
+[node name="FullscreenLabel" type="Label" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer/FullscreenContainer" unique_id=906646659]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "🖥️ Tam Ekran (Fullscreen):  "
+
+[node name="FullscreenCheckButton" type="CheckButton" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer/FullscreenContainer" unique_id=1767508895]
+layout_mode = 2
+
+[node name="HSeparator2" type="HSeparator" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer" unique_id=1726086803]
+layout_mode = 2
+
+[node name="ControlsHeader" type="HBoxContainer" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ControlsTitle" type="Label" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer/ControlsHeader" unique_id=1944501037]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 19
+text = "⌨️ KONTROLLER / KEYBINDINGS"
+vertical_alignment = 1
+
+[node name="ResetKeysButton" type="Button" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer/ControlsHeader"]
+custom_minimum_size = Vector2(200, 34)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "Tuşları Sıfırla / Reset Keys"
+
+[node name="ControlsScroll" type="ScrollContainer" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(620, 195)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="KeybindList" type="VBoxContainer" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer/ControlsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="HSeparator3" type="HSeparator" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer" unique_id=686594241]
+layout_mode = 2
+
+[node name="ButtonContainer" type="HBoxContainer" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer" unique_id=1132396833]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="ResetButton" type="Button" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer/ButtonContainer" unique_id=927247095]
+custom_minimum_size = Vector2(240, 55)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "İlerlemeyi Sıfırla"
+
+[node name="BackButton" type="Button" parent="Overlay/CenterContainer/SettingsPanel/MarginContainer/VBoxContainer/ButtonContainer" unique_id=1557598372]
+custom_minimum_size = Vector2(240, 55)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "Ana Menüye Dön"

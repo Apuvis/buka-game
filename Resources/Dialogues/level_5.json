@@ -1,0 +1,74 @@
+{
+	"level": 5,
+	"title": "Tamag — Yeraltı Dünyası",
+	"beats": {
+		"intro": [
+			{
+				"speaker": "buka",
+				"mood": "serious",
+				"text": "Obsidyen kayalar ve sönmeyen ateş... Tamag'ın kalbindeyim. Son hesaplaşma burada.",
+				"text_en": "Obsidian cliffs and undying fire... I stand in the heart of Tamag. The final reckoning is here."
+			}
+		],
+		"pre_boss": [
+			{
+				"speaker": "erlik",
+				"mood": "neutral",
+				"text": "Bozkırı yakıp kaosa boğan kara ordumun efendisine kadar gelebildin, ölümlü.",
+				"text_en": "So you made it all the way to the lord of the dark horde that burned the steppe, mortal."
+			},
+			{
+				"speaker": "erlik",
+				"mood": "mocking",
+				"text": "Bir fani taht odama kılıçla girmeye cüret ediyor... Ne acınası bir kibir.",
+				"text_en": "A mortal dares enter my throne room with a sword... What pathetic arrogance."
+			},
+			{
+				"speaker": "buka",
+				"mood": "angry",
+				"text": "Ailemi ve obamı küle çeviren sensin, Erlik Han! Hüma'nın kutsadığı bu kılıçla saltanatın bugün bitecek!",
+				"text_en": "You are the one who reduced my family and camp to ash, Erlik Khan! By this blade blessed by Huma, your reign ends today!"
+			}
+		],
+		"phase_2": [
+			{
+				"speaker": "erlik",
+				"mood": "angry",
+				"text": "Yeter! Tamag'ın tüm kara ateşini üstüne salıyorum — diz çök!",
+				"text_en": "Enough! I unleash all the dark fire of Tamag upon you — kneel!"
+			}
+		],
+		"post_boss": [
+			{
+				"speaker": "erlik",
+				"mood": "surprised",
+				"text": "İmkânsız... Bir ölümlü beni nasıl diz çöktürür?!",
+				"text_en": "Impossible... How could a mortal bring me to my knees?!"
+			},
+			{
+				"speaker": "erlik",
+				"mood": "defeated",
+				"text": "Karanlık asla tamamen sönmez... Seni uçurumun dibinden lanetliyorum!",
+				"text_en": "Darkness never truly dies... I curse you from the depths of the abyss!"
+			},
+			{
+				"speaker": "buka",
+				"mood": "sad",
+				"text": "Bitti... Ana, baba, yoldaşlarım... Adınız artık huzur içinde anılacak.",
+				"text_en": "It is over... Mother, father, my comrades... Your names will rest in peace at last."
+			},
+			{
+				"speaker": "buka",
+				"mood": "neutral",
+				"text": "Yeraltının uğultusu dindi. Karanlık dağılıyor...",
+				"text_en": "The roar of the underworld has fallen silent. The darkness is lifting..."
+			},
+			{
+				"speaker": "buka",
+				"mood": "smiling",
+				"text": "İntikam tamamlandı. Bozkır yeniden özgürce nefes alabilir.",
+				"text_en": "Vengeance is fulfilled. The steppe may breathe free once more."
+			}
+		]
+	}
+}

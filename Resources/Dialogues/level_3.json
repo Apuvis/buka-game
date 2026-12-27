@@ -1,0 +1,48 @@
+{
+	"level": 3,
+	"title": "Lanetli Mezarlık",
+	"beats": {
+		"intro": [
+			{
+				"speaker": "buka",
+				"mood": "neutral",
+				"text": "Kadim taş balballar sessiz nöbette... Yıllardır unutulmuş savaşçıların toprağındayım.",
+				"text_en": "Ancient stone balbals stand silent watch... I tread the grounds of long-forgotten warriors."
+			},
+			{
+				"speaker": "buka",
+				"mood": "serious",
+				"text": "Ama bu sis boş değil. Devasa bir gölge adım adım beni izliyor.",
+				"text_en": "Yet this mist is not empty. A massive shadow stalks my every step."
+			}
+		],
+		"pre_boss": [
+			{
+				"speaker": "gulyabani",
+				"mood": "mocking",
+				"text": "Hah hah ha! Sislerin içine canlı bir et düşmüş! Bu bozkır artık canavarların toprağıdır!",
+				"text_en": "Hah hah ha! Living flesh wanders into the fog! This steppe belongs to monsters now!"
+			},
+			{
+				"speaker": "buka",
+				"mood": "surprised",
+				"text": "Gulyabani... Mezarlık sisinin içinden koca bir dehşet yükseliyor!",
+				"text_en": "Gulyabani... A towering horror rises from the graveyard mist!"
+			},
+			{
+				"speaker": "buka",
+				"mood": "angry",
+				"text": "Bozkır sizin olmayacak! Kılıcımın önünden çekil ya da bu toprağa gömül!",
+				"text_en": "The steppe will never be yours! Step aside from my blade or be buried in this soil!"
+			}
+		],
+		"post_boss": [
+			{
+				"speaker": "buka",
+				"mood": "serious",
+				"text": "Canavar sustu... Ama kara yozlaşmanın izi hâlâ taze. Donmuş dağ zirvelerine doğru tırmanıyor.",
+				"text_en": "The beast is silenced... Yet the trail of dark corruption stays fresh, climbing toward the frozen mountain peaks."
+			}
+		]
+	}
+}

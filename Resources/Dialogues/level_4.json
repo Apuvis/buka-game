@@ -1,0 +1,54 @@
+{
+	"level": 4,
+	"title": "Karlı Dağ ve Mağara",
+	"beats": {
+		"intro": [
+			{
+				"speaker": "buka",
+				"mood": "serious",
+				"text": "Dağ rüzgârı kemiklere işliyor... Yeraltının kapısını bekleyen tek gözlü dev bu zirvenin ardında.",
+				"text_en": "The mountain wind cuts to the bone... Beyond this ridge waits the one-eyed giant guarding the gate to the underworld."
+			}
+		],
+		"pre_boss": [
+			{
+				"speaker": "tepegoz",
+				"mood": "mocking",
+				"text": "Hah! Küçük bir av ayağıma kadar gelmiş! Bu taştan deriyi hiçbir kılıç delemez!",
+				"text_en": "Hah! Tiny prey walks straight to my feet! No sword can pierce this hide of stone!"
+			},
+			{
+				"speaker": "tepegoz",
+				"mood": "angry",
+				"text": "GRAAAH! Yolun bu zirvede biter, ölümlü!",
+				"text_en": "GRAAAH! Your road ends on this peak, mortal!"
+			},
+			{
+				"speaker": "buka",
+				"mood": "angry",
+				"text": "Taş da olsan demir de olsan kırılacaksın, Tepegöz! Yolumu aç!",
+				"text_en": "Stone or iron, you will shatter all the same, Tepegoz! Clear my path!"
+			}
+		],
+		"post_boss": [
+			{
+				"speaker": "tepegoz",
+				"mood": "defeated",
+				"text": "Gözüm... Alevin taşımı yarıyor... Çöküyorum...",
+				"text_en": "My eye... Your flame splits my stone... I am crumbling..."
+			},
+			{
+				"speaker": "buka",
+				"mood": "surprised",
+				"text": "Dev taşa dönüp çöktü... Dağın altındaki karanlık mağara açıldı!",
+				"text_en": "The giant turned to stone and collapsed... The dark cavern beneath the mountain has opened!"
+			},
+			{
+				"speaker": "buka",
+				"mood": "serious",
+				"text": "Aşağıdan Tamag'ın yakıcı sıcağı vuruyor. Lanetin kaynağını sonsuza dek bitirme vakti.",
+				"text_en": "The scorching heat of Tamag rises from below. It is time to end the source of this curse forever."
+			}
+		]
+	}
+}

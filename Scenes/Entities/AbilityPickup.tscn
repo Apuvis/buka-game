@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://0ph6rprn1svt"]
+
+[ext_resource type="Script" uid="uid://ggfo7juqib0w" path="res://Scripts/Entities/ability_pickup.gd" id="1_pickup"]
+[ext_resource type="Texture2D" path="res://Assets/Effects/fire_pickup.png" id="2_qg4ei"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pickup"]
+size = Vector2(30, 30)
+
+[node name="AbilityPickup" type="Area2D" unique_id=1923994978]
+collision_mask = 2
+script = ExtResource("1_pickup")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1858022100]
+shape = SubResource("RectangleShape2D_pickup")
+
+[node name="Label" type="Label" parent="." unique_id=783754135]
+offset_left = -100.0
+offset_top = -45.0
+offset_right = 100.0
+offset_bottom = -22.0
+theme_override_font_sizes/font_size = 14
+text = "Yetenek"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=885034249]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -33.0
+offset_right = 16.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_qg4ei")

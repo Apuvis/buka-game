@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://bljpj3d6nhf0y"]
+
+[ext_resource type="Texture2D" uid="uid://bgugcmk4vgqqx" path="res://Assets/UI/Menus/Background image.png" id="2_anlgx"]
+[ext_resource type="Script" uid="uid://bkxjkctbwdr3f" path="res://Scripts/UI/main_menu.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://yviwoti01uan" path="res://Assets/UI/Menus/PlayButton.jpg" id="3_play"]
+[ext_resource type="Texture2D" uid="uid://cjx4w170brujf" path="res://Assets/UI/Menus/Main_Title-removebg-preview.png" id="3_xvotp"]
+[ext_resource type="Texture2D" uid="uid://bjbj82w5v0fuf" path="res://Assets/UI/Menus/SettingsButton.png" id="4_settings"]
+[ext_resource type="Texture2D" uid="uid://j0x1yqejte1y" path="res://Assets/UI/Menus/ExitButton.jpg" id="5_exit"]
+[ext_resource type="AudioStream" uid="uid://645mr7a45mm6" path="res://Assets/Audio/Music/mainmenusoundtrack.ogg" id="7_1edw4"]
+
+[node name="MainMenu" type="Control" unique_id=1312229253]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_script")
+metadata/_edit_horizontal_guides_ = [0.0]
+
+[node name="Background" type="TextureRect" parent="." unique_id=1831673326]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_anlgx")
+expand_mode = 2
+
+[node name="Embers" type="CPUParticles2D" parent="." unique_id=1905488799]
+position = Vector2(576, 680)
+amount = 35
+lifetime = 5.0
+preprocess = 5.0
+speed_scale = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(600, 10)
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, -15)
+initial_velocity_min = 30.0
+initial_velocity_max = 60.0
+scale_amount_min = 3.0
+scale_amount_max = 8.0
+color = Color(0.9, 0.45, 0.1, 0.35)
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=770057951]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 0.45)
+
+[node name="MarginContainer" type="MarginContainer" parent="Overlay" unique_id=1237666884]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/MarginContainer" unique_id=1655828774]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="TitleWrapper" type="Control" parent="Overlay/MarginContainer/VBoxContainer" unique_id=1295120856]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+
+[node name="TitleContainer" type="TextureRect" parent="Overlay/MarginContainer/VBoxContainer/TitleWrapper" unique_id=1087667906]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_xvotp")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="ButtonContainer" type="VBoxContainer" parent="Overlay/MarginContainer/VBoxContainer" unique_id=427010140]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PlayButton" type="TextureButton" parent="Overlay/MarginContainer/VBoxContainer/ButtonContainer" unique_id=944131734]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+texture_normal = ExtResource("3_play")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SettingsButton" type="TextureButton" parent="Overlay/MarginContainer/VBoxContainer/ButtonContainer" unique_id=1680247991]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+texture_normal = ExtResource("4_settings")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ExitButton" type="TextureButton" parent="Overlay/MarginContainer/VBoxContainer/ButtonContainer" unique_id=714196767]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+texture_normal = ExtResource("5_exit")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MainMenuMusic" type="AudioStreamPlayer" parent="." unique_id=827329452]
+stream = ExtResource("7_1edw4")
+volume_db = -3.0
+bus = &"Music"

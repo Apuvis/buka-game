@@ -1,0 +1,90 @@
+{
+	"level": 1,
+	"title": "Yanmış Oba",
+	"beats": {
+		"intro": [
+			{
+				"speaker": "buka",
+				"mood": "sad",
+				"text": "Otağımız kül olmuş... Ana, baba, yoldaşlarım... Karanlık yaratıklar geride tek bir nefes bırakmamış.",
+				"text_en": "Our camp has turned to ash... Mother, father, my comrades... The dark beasts left not a single soul breathing."
+			}
+		],
+		"huma_blessing": [
+			{
+				"speaker": "buka",
+				"mood": "surprised",
+				"text": "Bu ışık... Hüma Kuşu! Başımın üstüne süzülüyor... Ellerimden kılıcıma kutlu bir güç akıyor!",
+				"text_en": "This light... the Huma Bird! She glides right above me... A sacred power flows through my hands into my blade!"
+			},
+			{
+				"speaker": "huma",
+				"text": "Külün içinden yükselen yiğit... Bu karanlık Tamag'ın derinliklerinden koptu. Canavarlar hâlâ bozkırda kol geziyor.",
+				"text_en": "Brave one rising from the ashes... This darkness broke loose from the depths of Tamag. Monsters still prowl the steppe."
+			},
+			{
+				"speaker": "huma",
+				"text": "Gök ışığım sana güç ve direnç olsun. İlerle, obanın sönmeyen ateşini yeniden yak.",
+				"text_en": "May my celestial light grant you strength and resolve. Go forth and rekindle the undying flame of your camp."
+			},
+			{
+				"speaker": "buka",
+				"mood": "serious",
+				"text": "Beni seçtiysen bu kılıç boşa çekilmeyecek, kutlu Hüma.",
+				"text_en": "If you have chosen me, this blade shall not be drawn in vain, sacred Huma."
+			},
+			{
+				"speaker": "buka",
+				"mood": "angry",
+				"text": "Obamın kanı yerde kalmayacak. Tamag'ın kapısına kadar hepsini avlayacağım!",
+				"text_en": "My camp's blood will not go unanswered. I will hunt every last one of them to the gates of Tamag!"
+			}
+		],
+		"hortlak_patrol": [
+			{
+				"speaker": "buka",
+				"mood": "serious",
+				"text": "Tuğumuz yere düşmüş... Baskının ardından geride kalan huzursuz Hortlaklar hâlâ yıkıntılarda dolanıyor.",
+				"text_en": "Our banner lies fallen... Restless Ghouls left behind after the raid still prowl the ruins."
+			}
+		],
+		"od_shrine": [
+			{
+				"speaker": "ulgen",
+				"mood": "serious",
+				"text": "Mavi OD artık seninle, Buka. Göklerin kutlu ateşi elinde yandı — ama bilmen gereken karanlık bir hakikat var.",
+				"text_en": "The Blue OD is yours now, Buka. The sacred fire of the heavens burns in your hand — yet there is a dark truth you must hear."
+			},
+			{
+				"speaker": "ulgen",
+				"mood": "sad",
+				"text": "Obanı küle çeviren, sevdiklerini senden koparan bu felaket sıradan bir baskın değildi...",
+				"text_en": "The calamity that burned your camp and tore your loved ones from you was no ordinary raid..."
+			},
+			{
+				"speaker": "ulgen",
+				"mood": "angry",
+				"text": "Bu yıkımın ardındaki el, Tamag'ın karanlık efendisi Erlik Han'dır! Yeraltının zincirlerini kırıp bozkıra kara ordusunu salan odur.",
+				"text_en": "The hand behind this ruin is Erlik Khan, dark lord of Tamag! It was he who broke the chains of the underworld and loosed his dark horde upon the steppe."
+			},
+			{
+				"speaker": "buka",
+				"mood": "angry",
+				"text": "Erlik Han... Demek obamın kanı onun ellerinde! Tamag'ın dibine kadar inip bu hesabı soracağım!",
+				"text_en": "Erlik Khan... So my camp's blood is on his hands! I will descend to the depths of Tamag and make him pay!"
+			},
+			{
+				"speaker": "ulgen",
+				"mood": "smiling",
+				"text": "Yüreğindeki bu ateş karanlığı yenecek, yiğit. Gök ışığı yolunu aydınlatsın — uzun yolculuğunda bahtın açık, kılıcın keskin olsun.",
+				"text_en": "The fire in your heart will overcome the dark, brave warrior. May sky-light guide your path — may fortune favor you and your blade stay sharp."
+			},
+			{
+				"speaker": "buka",
+				"mood": "serious",
+				"text": "Sağ ol, Ülgen Han. Şimdi kanlı ayın altındaki lanetli bozkıra yürüyorum.",
+				"text_en": "Thank you, Ulgen Khan. Now I march into the cursed steppe beneath the blood moon."
+			}
+		]
+	}
+}

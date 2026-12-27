@@ -1,0 +1,205 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/apuvis_splash.gd" id="1_splash"]
+[ext_resource type="Script" path="res://Scripts/UI/grass_blade.gd" id="2_blade"]
+
+[sub_resource type="Gradient" id="Gradient_bg"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.05, 0.07, 0.09, 1, 0.23, 0.18, 0.16, 1, 0.79, 0.48, 0.24, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bg"]
+gradient = SubResource("Gradient_bg")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="Gradient" id="Gradient_sun"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0.89, 0.64, 0.36, 0.8, 0.89, 0.64, 0.36, 0.2, 0.89, 0.64, 0.36, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sun"]
+gradient = SubResource("Gradient_sun")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="ApuvisSplash" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_splash")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_bg")
+expand_mode = 2
+
+[node name="Sun" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(240, 240)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -12.0
+offset_right = 120.0
+offset_bottom = 228.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_sun")
+expand_mode = 2
+
+[node name="DustParticles" type="CPUParticles2D" parent="."]
+position = Vector2(-20, 400)
+amount = 16
+lifetime = 4.0
+preprocess = 4.0
+speed_scale = 0.7
+emission_shape = 3
+emission_rect_extents = Vector2(1, 200)
+direction = Vector2(1, -0.15)
+spread = 15.0
+gravity = Vector2(0, -6)
+initial_velocity_min = 250.0
+initial_velocity_max = 350.0
+scale_amount_min = 2.0
+scale_amount_max = 5.0
+color = Color(0.89, 0.64, 0.36, 0.55)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleBlock" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="Eyebrow" type="Label" parent="CenterContainer/TitleBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89, 0.64, 0.36, 1)
+theme_override_font_sizes/font_size = 14
+text = "BİR ATA DENİZ AĞZIKÜÇÜK YAPIMI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainTitle" type="Label" parent="CenterContainer/TitleBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.87, 0.79, 1)
+theme_override_colors/font_shadow_color = Color(0.89, 0.64, 0.36, 0.25)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 18
+theme_override_font_sizes/font_size = 72
+text = "APUVIS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Rule" type="ColorRect" parent="CenterContainer/TitleBlock"]
+custom_minimum_size = Vector2(220, 1)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.89, 0.64, 0.36, 1)
+
+[node name="GrassField" type="Node2D" parent="."]
+position = Vector2(0, 648)
+
+[node name="Blade1" type="Line2D" parent="GrassField"]
+points = PackedVector2Array(0, 0, -5, -45, -15, -80)
+script = ExtResource("2_blade")
+
+[node name="Blade2" type="Line2D" parent="GrassField"]
+position = Vector2(80, 0)
+points = PackedVector2Array(0, 0, -2, -50, -12, -90)
+script = ExtResource("2_blade")
+
+[node name="Blade3" type="Line2D" parent="GrassField"]
+position = Vector2(160, 0)
+points = PackedVector2Array(0, 0, -6, -42, -18, -75)
+script = ExtResource("2_blade")
+
+[node name="Blade4" type="Line2D" parent="GrassField"]
+position = Vector2(250, 0)
+points = PackedVector2Array(0, 0, -3, -55, -10, -95)
+script = ExtResource("2_blade")
+
+[node name="Blade5" type="Line2D" parent="GrassField"]
+position = Vector2(340, 0)
+points = PackedVector2Array(0, 0, -4, -40, -12, -70)
+script = ExtResource("2_blade")
+
+[node name="Blade6" type="Line2D" parent="GrassField"]
+position = Vector2(430, 0)
+points = PackedVector2Array(0, 0, -5, -48, -15, -85)
+script = ExtResource("2_blade")
+
+[node name="Blade7" type="Line2D" parent="GrassField"]
+position = Vector2(520, 0)
+points = PackedVector2Array(0, 0, -1, -52, -8, -90)
+script = ExtResource("2_blade")
+
+[node name="Blade8" type="Line2D" parent="GrassField"]
+position = Vector2(610, 0)
+points = PackedVector2Array(0, 0, -6, -42, -16, -78)
+script = ExtResource("2_blade")
+
+[node name="Blade9" type="Line2D" parent="GrassField"]
+position = Vector2(700, 0)
+points = PackedVector2Array(0, 0, -2, -58, -12, -100)
+script = ExtResource("2_blade")
+
+[node name="Blade10" type="Line2D" parent="GrassField"]
+position = Vector2(790, 0)
+points = PackedVector2Array(0, 0, -5, -45, -14, -82)
+script = ExtResource("2_blade")
+
+[node name="Blade11" type="Line2D" parent="GrassField"]
+position = Vector2(880, 0)
+points = PackedVector2Array(0, 0, -4, -50, -10, -88)
+script = ExtResource("2_blade")
+
+[node name="Blade12" type="Line2D" parent="GrassField"]
+position = Vector2(970, 0)
+points = PackedVector2Array(0, 0, -6, -40, -15, -70)
+script = ExtResource("2_blade")
+
+[node name="Blade13" type="Line2D" parent="GrassField"]
+position = Vector2(1060, 0)
+points = PackedVector2Array(0, 0, -3, -54, -12, -92)
+script = ExtResource("2_blade")
+
+[node name="Blade14" type="Line2D" parent="GrassField"]
+position = Vector2(1130, 0)
+points = PackedVector2Array(0, 0, -5, -46, -14, -80)
+script = ExtResource("2_blade")
+
+[node name="SkipHint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -380.0
+offset_top = -45.0
+offset_right = -26.0
+offset_bottom = -22.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.91, 0.87, 0.79, 0.45)
+theme_override_font_sizes/font_size = 14
+text = "TIKLAYIN VEYA BİR TUŞA BASIN — GEÇ"
+horizontal_alignment = 2
+vertical_alignment = 1

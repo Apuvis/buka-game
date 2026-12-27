@@ -1,0 +1,115 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/world_map.gd" id="1_map"]
+
+[node name="WorldMap" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_map")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.07, 0.12, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 60
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "LEVEL SELECT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.65, 0.8, 1)
+theme_override_font_sizes/font_size = 20
+text = "Complete the current level to unlock the next one"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Level1Button" type="Button" parent="MarginContainer/VBoxContainer/LevelContainer"]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Level 1"
+
+[node name="Level2Button" type="Button" parent="MarginContainer/VBoxContainer/LevelContainer"]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Level 2"
+
+[node name="Level3Button" type="Button" parent="MarginContainer/VBoxContainer/LevelContainer"]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Level 3"
+
+[node name="Level4Button" type="Button" parent="MarginContainer/VBoxContainer/LevelContainer"]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Level 4"
+
+[node name="Level5Button" type="Button" parent="MarginContainer/VBoxContainer/LevelContainer"]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Level 5"
+
+[node name="ControlSpacer" type="Control" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="DebugContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/DebugContainer"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Main Menu"
+
+[node name="CompleteButton" type="Button" parent="MarginContainer/VBoxContainer/DebugContainer"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "[Debug] Unlock Next"
+
+[node name="ResetButton" type="Button" parent="MarginContainer/VBoxContainer/DebugContainer"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "[Debug] Reset Map"

@@ -1,0 +1,48 @@
+{
+	"level": 2,
+	"title": "Lanetli Bozkır Etekleri",
+	"beats": {
+		"intro": [
+			{
+				"speaker": "buka",
+				"mood": "serious",
+				"text": "Gökte kan rengi bir ay... Bozkırın üstüne nefes kesen, uğursuz bir ağırlık çökmüş.",
+				"text_en": "A blood-red moon hangs above... A suffocating, ominous weight presses down upon the steppe."
+			}
+		],
+		"pre_boss": [
+			{
+				"speaker": "albasti",
+				"mood": "mocking",
+				"text": "Ah, yanmış obanın yetim kurdu gelmiş... Yasın ne kadar da tatlı kokuyor.",
+				"text_en": "Ah, the orphan wolf of the scorched camp has arrived... How sweet your grief smells."
+			},
+			{
+				"speaker": "albasti",
+				"mood": "angry",
+				"text": "Tıpkı soyun gibi senin de nefesini göğsünden söküp alacağım!",
+				"text_en": "Just like your kin, I will rip the very breath from your chest!"
+			},
+			{
+				"speaker": "buka",
+				"mood": "angry",
+				"text": "O gece obamı boğan karanlık sendin, Albastı! Ailemin hesabını kanınla ödeyeceksin!",
+				"text_en": "You were the darkness that choked my camp that night, Albasti! You will pay for my family in blood!"
+			}
+		],
+		"post_boss": [
+			{
+				"speaker": "albasti",
+				"mood": "defeated",
+				"text": "Kızıl sisim dağılıyor... Ama sevinme ölümlü... İlerideki kadim mezarlıkta çok daha koyu kâbuslar seni bekliyor...",
+				"text_en": "My crimson mist is fading... Yet do not rejoice, mortal... Far darker nightmares await you in the ancient graveyard ahead..."
+			},
+			{
+				"speaker": "buka",
+				"mood": "serious",
+				"text": "Ne kadar karanlık olursa olsun durmayacağım. Lanetin izi mezarlığa çıkıyor.",
+				"text_en": "No matter how deep the darkness grows, I will not stop. The trail of the curse leads to the graveyard."
+			}
+		]
+	}
+}

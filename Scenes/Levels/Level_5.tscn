@@ -1,0 +1,473 @@
+[gd_scene format=3 uid="uid://ckb747fnx4d63"]
+
+[ext_resource type="Script" path="res://Scripts/Core/level_manager.gd" id="1_manager"]
+[ext_resource type="PackedScene" path="res://Scenes/Entities/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://Scenes/Entities/Boss.tscn" id="3_boss"]
+[ext_resource type="PackedScene" path="res://Scenes/Entities/Enemy.tscn" id="4_enemy"]
+[ext_resource type="TileSet" path="res://Resources/TileSets/UnderworldTileSet.tres" id="5_tileset"]
+[ext_resource type="Script" path="res://Scripts/TileMaps/underworld_tilemap_builder.gd" id="6_builder"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/background.png" id="7_bg"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_01_35x297.png" id="8_chain1"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_02_43x322.png" id="9_chain2"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_03_54x263.png" id="10_hook"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_04_109x303.png" id="11_cage"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_05_98x272.png" id="12_lantern1"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_06_97x279.png" id="13_lantern2"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_07_134x325.png" id="14_pillar1"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_08_139x324.png" id="15_pillar2"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_09_135x323.png" id="16_pillar3"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_10_108x315.png" id="17_obelisk"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_12_114x145.png" id="18_altar_horn"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_18_140x114.png" id="19_sarcophagus"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_20_141x139.png" id="20_altar_fire1"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_21_139x140.png" id="21_altar_fire2"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_27_161x148.png" id="22_lavaspire"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_33_121x158.png" id="23_brazier_fire"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_35_133x152.png" id="24_cauldron"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_36_105x160.png" id="25_brazier_soul"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_37_51x155.png" id="26_torch_fire"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_44_162x151.png" id="27_volcano"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_47_147x102.png" id="28_skulls"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Underworld/props/prop_54_76x90.png" id="29_rune_sigil"]
+
+[sub_resource type="RectangleShape2D" id="Rect_40x860"]
+size = Vector2(40, 860)
+
+[node name="Level_5" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_manager")
+level_number = 5
+level_left = 0
+level_right = 10960
+has_boss_arena = true
+arena_left_x = 9400.0
+arena_right_x = 10920.0
+arena_trigger_x = 9500.0
+arena_floor_y = 540.0
+arena_center = Vector2(10160, 355)
+arena_camera_zoom = Vector2(0.78, 0.78)
+arena_gate_color = Color(1.0, 0.22, 0.12, 0.9)
+checkpoint_positions = Array[Vector2]([Vector2(1520, 480), Vector2(3180, 480), Vector2(4900, 480), Vector2(6560, 480), Vector2(8240, 480), Vector2(9120, 480)])
+
+[node name="SkyFallbackLayer" type="CanvasLayer" parent="."]
+layer = -20
+
+[node name="SkyColor" type="ColorRect" parent="SkyFallbackLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.03, 0.04, 1)
+
+[node name="UnderworldParallax" type="Parallax2D" parent="."]
+z_index = -100
+scroll_scale = Vector2(0.22, 0.06)
+repeat_size = Vector2(1344, 0)
+repeat_times = 9
+
+[node name="BackgroundSprite" type="Sprite2D" parent="UnderworldParallax"]
+modulate = Color(0.88, 0.78, 0.78, 1)
+texture_filter = 1
+position = Vector2(0, -140)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_bg")
+centered = false
+
+[node name="UnderworldEmbers" type="CPUParticles2D" parent="."]
+z_index = 3
+position = Vector2(5200, 620)
+amount = 380
+lifetime = 3.2
+emission_shape = 3
+emission_rect_extents = Vector2(5200, 35)
+direction = Vector2(-0.15, -1)
+spread = 28.0
+gravity = Vector2(0, -32)
+initial_velocity_min = 38.0
+initial_velocity_max = 105.0
+scale_amount_min = 2.0
+scale_amount_max = 5.0
+color = Color(1, 0.36, 0.08, 0.82)
+
+[node name="UnderworldTerrain" type="TileMapLayer" parent="."]
+texture_filter = 1
+position = Vector2(0, 28)
+scale = Vector2(0.410256, 0.410256)
+tile_set = ExtResource("5_tileset")
+script = ExtResource("6_builder")
+layer_role = "TERRAIN"
+
+[node name="UnderworldPlatforms" type="TileMapLayer" parent="."]
+texture_filter = 1
+position = Vector2(0, 48)
+scale = Vector2(0.410256, 0.410256)
+tile_set = ExtResource("5_tileset")
+script = ExtResource("6_builder")
+layer_role = "PLATFORMS"
+
+[node name="UnderworldLava" type="TileMapLayer" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(0, 28)
+scale = Vector2(0.410256, 0.410256)
+tile_set = ExtResource("5_tileset")
+collision_enabled = false
+script = ExtResource("6_builder")
+layer_role = "LAVA"
+
+[node name="Props" type="Node2D" parent="."]
+z_index = -5
+
+[node name="Chain1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(210, 95)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("8_chain1")
+
+[node name="Pillar1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(305, 459.8)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("14_pillar1")
+
+[node name="FireBrazier1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(435, 504.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("23_brazier_fire")
+
+[node name="Skulls1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(640, 517)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("28_skulls")
+
+[node name="HangingCage1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(1090, 120)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("11_cage")
+
+[node name="Obelisk1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(1580, 462.1)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("17_obelisk")
+
+[node name="RuneAltar1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(1890, 506.2)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("20_altar_fire1")
+
+[node name="RedLantern1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(2110, 110)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("12_lantern1")
+
+[node name="LavaSpire1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(2310, 502.8)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("22_lavaspire")
+
+[node name="ChainHook1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(2760, 105)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("10_hook")
+
+[node name="Pillar2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(3260, 459.8)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("15_pillar2")
+
+[node name="Sarcophagus1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(3540, 513.2)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("19_sarcophagus")
+
+[node name="SoulBrazier1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(3710, 504.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("25_brazier_soul")
+
+[node name="Chain2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(3920, 100)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("9_chain2")
+
+[node name="HangingCage2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(4440, 118)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("11_cage")
+
+[node name="RuneAltar2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(5020, 506.2)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("21_altar_fire2")
+
+[node name="Pillar3" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(5320, 459.8)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("16_pillar3")
+
+[node name="Torch1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(5480, 505.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("26_torch_fire")
+
+[node name="VolcanoCone1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(5650, 502.8)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("27_volcano")
+
+[node name="RedLantern2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(6120, 112)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("13_lantern2")
+
+[node name="HornAltar1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(6680, 506.3)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("18_altar_horn")
+
+[node name="Cauldron1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(6920, 506)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("24_cauldron")
+
+[node name="Obelisk2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(7220, 462.1)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("17_obelisk")
+
+[node name="Chain3" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(7760, 96)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("8_chain1")
+
+[node name="Pillar4" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(8320, 459.8)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("14_pillar1")
+
+[node name="Skulls2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(8520, 517)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("28_skulls")
+flip_h = true
+
+[node name="LavaSpire2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(8710, 502.8)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("22_lavaspire")
+
+[node name="GateObelisk" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(9180, 462.1)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("17_obelisk")
+
+[node name="GateBrazier" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(9305, 504.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("23_brazier_fire")
+
+[node name="ArenaPillarLeft" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(9485, 459.8)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("16_pillar3")
+
+[node name="ArenaLanternLeft" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(9605, 118)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("12_lantern1")
+
+[node name="ArenaChainLeft" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(9725, 95)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("9_chain2")
+
+[node name="ArenaAltarCenter" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(9900, 506.2)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("21_altar_fire2")
+
+[node name="ArenaRuneFloat" type="Sprite2D" parent="Props"]
+modulate = Color(1.3, 0.4, 0.35, 0.85)
+texture_filter = 1
+position = Vector2(9900, 260)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("29_rune_sigil")
+
+[node name="ArenaSoulBrazierL" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(9765, 504.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("25_brazier_soul")
+
+[node name="ArenaSoulBrazierR" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(10035, 504.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("25_brazier_soul")
+
+[node name="ArenaCageRight" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(10085, 115)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("11_cage")
+
+[node name="ArenaLanternRight" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(10200, 118)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("13_lantern2")
+
+[node name="ArenaPillarRight" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(10315, 459.8)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("16_pillar3")
+flip_h = true
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(-20, 280)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("Rect_40x860")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(10940, 280)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("Rect_40x860")
+
+[node name="Enemy1" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(520, 510)
+enemy_type = "HORTLAK"
+speed = 80.0
+patrol_range = 160.0
+
+[node name="Enemy2" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(1260, 396)
+enemy_type = "TAMAG_MUHAFIZI"
+
+[node name="Enemy3" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(1760, 510)
+enemy_type = "HORTLAK"
+speed = 82.0
+patrol_range = 170.0
+
+[node name="Enemy4" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(2240, 518)
+enemy_type = "KURT_OKCU"
+
+[node name="Enemy5" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(2760, 320)
+enemy_type = "KARA_RUH"
+patrol_range = 170.0
+
+[node name="Enemy6" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(3380, 510)
+enemy_type = "HORTLAK"
+speed = 84.0
+patrol_range = 170.0
+
+[node name="Enemy7" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(3860, 518)
+enemy_type = "KURT_OKCU"
+
+[node name="Enemy8" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(4450, 320)
+enemy_type = "KARA_RUH"
+patrol_range = 180.0
+
+[node name="Enemy9" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(5120, 510)
+enemy_type = "HORTLAK"
+speed = 84.0
+patrol_range = 170.0
+
+[node name="Enemy10" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(5540, 518)
+enemy_type = "TAMAG_MUHAFIZI"
+
+[node name="Enemy11" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(6120, 320)
+enemy_type = "KARA_RUH"
+patrol_range = 170.0
+
+[node name="Enemy12" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(6760, 510)
+enemy_type = "HORTLAK"
+speed = 86.0
+patrol_range = 170.0
+
+[node name="Enemy13" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(7200, 518)
+enemy_type = "KURT_OKCU"
+
+[node name="Enemy14" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(7780, 320)
+enemy_type = "KARA_RUH"
+patrol_range = 170.0
+
+[node name="Enemy15" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(8520, 510)
+enemy_type = "HORTLAK"
+speed = 88.0
+patrol_range = 160.0
+
+[node name="Enemy16" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(9200, 518)
+enemy_type = "TAMAG_MUHAFIZI"
+
+[node name="Boss" parent="." instance=ExtResource("3_boss")]
+position = Vector2(10560, 498)
+boss_name = "Erlik Han"
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(100, 480)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MapButton" type="Button" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 65.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 18
+text = "Map / Harita"

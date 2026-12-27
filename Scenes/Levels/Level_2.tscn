@@ -1,0 +1,385 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Core/level_manager.gd" id="1_manager"]
+[ext_resource type="PackedScene" path="res://Scenes/Entities/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://Scenes/Entities/AbilityPickup.tscn" id="3_pickup"]
+[ext_resource type="PackedScene" path="res://Scenes/Entities/Boss.tscn" id="4_boss"]
+[ext_resource type="PackedScene" path="res://Scenes/Entities/Enemy.tscn" id="5_enemy"]
+[ext_resource type="TileSet" path="res://Resources/TileSets/ForestTileSet.tres" id="6_tileset"]
+[ext_resource type="Script" path="res://Scripts/TileMaps/forest_tilemap_builder.gd" id="7_builder"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/background.png" id="8_bg"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_01_300x335.png" id="9_tree1"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_02_293x331.png" id="10_tree2"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_25_146x361.png" id="11_totem1"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_26_126x328.png" id="12_totem2"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_27_285x343.png" id="13_gate"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_32_119x331.png" id="14_lamp_iron"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_33_129x331.png" id="15_lamp_wood"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_14_144x130.png" id="16_bush"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_35_105x148.png" id="17_fire"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_38_117x156.png" id="18_flag"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_17_144x144.png" id="19_rock"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Forest/props/prop_21_299x117.png" id="20_mist"]
+
+[sub_resource type="RectangleShape2D" id="Rect_40x860"]
+size = Vector2(40, 860)
+
+[node name="Level_2" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_manager")
+level_number = 2
+level_left = 0
+level_right = 7080
+has_boss_arena = true
+arena_left_x = 5720.0
+arena_right_x = 7040.0
+arena_trigger_x = 5810.0
+arena_floor_y = 540.0
+arena_center = Vector2(6380, 365)
+arena_camera_zoom = Vector2(0.88, 0.88)
+arena_gate_color = Color(0.92, 0.22, 0.34, 0.88)
+checkpoint_positions = Array[Vector2]([Vector2(1300, 480), Vector2(2420, 480), Vector2(3980, 480), Vector2(5340, 480)])
+
+[node name="SkyFallbackLayer" type="CanvasLayer" parent="."]
+layer = -20
+
+[node name="SkyColor" type="ColorRect" parent="SkyFallbackLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.06, 0.11, 1)
+
+[node name="RedMoonParallax" type="Parallax2D" parent="."]
+z_index = -100
+scroll_scale = Vector2(0.24, 0.06)
+repeat_size = Vector2(1344, 0)
+repeat_times = 6
+
+[node name="BackgroundSprite" type="Sprite2D" parent="RedMoonParallax"]
+modulate = Color(0.95, 0.82, 0.86, 1)
+texture_filter = 1
+position = Vector2(0, -140)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_bg")
+centered = false
+
+[node name="CrimsonMist" type="CPUParticles2D" parent="."]
+z_index = 2
+position = Vector2(3300, 490)
+amount = 220
+lifetime = 4.6
+emission_shape = 3
+emission_rect_extents = Vector2(3400, 120)
+direction = Vector2(-0.6, -0.3)
+spread = 28.0
+gravity = Vector2(-12, -8)
+initial_velocity_min = 18.0
+initial_velocity_max = 52.0
+scale_amount_min = 2.0
+scale_amount_max = 5.0
+color = Color(0.94, 0.32, 0.42, 0.45)
+
+[node name="ForestTerrain" type="TileMapLayer" parent="."]
+texture_filter = 1
+position = Vector2(0, 28)
+scale = Vector2(0.470588, 0.470588)
+tile_set = ExtResource("6_tileset")
+script = ExtResource("7_builder")
+theme_variant = "LEVEL_2_FOREST"
+layer_role = "TERRAIN"
+
+[node name="ForestPlatforms" type="TileMapLayer" parent="."]
+texture_filter = 1
+position = Vector2(0, 48)
+scale = Vector2(0.470588, 0.470588)
+tile_set = ExtResource("6_tileset")
+script = ExtResource("7_builder")
+theme_variant = "LEVEL_2_FOREST"
+layer_role = "PLATFORMS"
+
+[node name="ForestDecor" type="TileMapLayer" parent="."]
+z_index = -3
+texture_filter = 1
+position = Vector2(0, 28)
+scale = Vector2(0.470588, 0.470588)
+tile_set = ExtResource("6_tileset")
+collision_enabled = false
+script = ExtResource("7_builder")
+theme_variant = "LEVEL_2_FOREST"
+layer_role = "DECOR"
+
+[node name="Props" type="Node2D" parent="."]
+z_index = -5
+
+[node name="Tree1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(210, 435.1)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("9_tree1")
+
+[node name="WoodLantern1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(385, 467.9)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("15_lamp_wood")
+
+[node name="Totem1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(680, 457.4)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("11_totem1")
+
+[node name="Tree2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(920, 436.4)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("10_tree2")
+
+[node name="ThornBush1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(1010, 511.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_bush")
+
+[node name="SkullTotem1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(1340, 465.3)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("12_totem2")
+
+[node name="Tree3" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(1590, 435.1)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("9_tree1")
+flip_h = true
+
+[node name="Campfire1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(1740, 507)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("17_fire")
+
+[node name="ClothGate1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(1910, 461.7)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("13_gate")
+
+[node name="Tree4" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(2460, 436.4)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("10_tree2")
+
+[node name="RedFlag1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(2620, 503.4)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("18_flag")
+
+[node name="Totem2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(2880, 457.4)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("11_totem1")
+
+[node name="IronLantern1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(3040, 467.9)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("14_lamp_iron")
+
+[node name="Tree5" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(3210, 435.1)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("9_tree1")
+
+[node name="ClothGate2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(4050, 461.7)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("13_gate")
+
+[node name="Tree6" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(4290, 436.4)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("10_tree2")
+flip_h = true
+
+[node name="MossRock1" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(4490, 508)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("19_rock")
+
+[node name="SkullTotem2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(4680, 465.3)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("12_totem2")
+
+[node name="Tree7" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(4870, 435.1)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("9_tree1")
+
+[node name="WoodLantern2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(5390, 467.9)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("15_lamp_wood")
+
+[node name="RedFlag2" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(5560, 503.4)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("18_flag")
+flip_h = true
+
+[node name="ArenaTreeLeft" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(5815, 435.1)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("9_tree1")
+
+[node name="ArenaTotemLeft" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(6060, 457.4)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("11_totem1")
+
+[node name="ArenaSkullTotem" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(6260, 465.3)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("12_totem2")
+
+[node name="ArenaTreeRight" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(6510, 436.4)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("10_tree2")
+flip_h = true
+
+[node name="ArenaMist1" type="Sprite2D" parent="Props"]
+modulate = Color(0.95, 0.55, 0.65, 0.35)
+texture_filter = 1
+position = Vector2(6160, 522)
+scale = Vector2(0.85, 0.55)
+texture = ExtResource("20_mist")
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(-20, 280)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("Rect_40x860")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(7060, 280)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("Rect_40x860")
+
+[node name="AbilityPickup" parent="." instance=ExtResource("3_pickup")]
+position = Vector2(1880, 505)
+ability_type = "DASH"
+
+[node name="Enemy1" parent="." instance=ExtResource("5_enemy")]
+position = Vector2(520, 510)
+enemy_type = "HORTLAK"
+speed = 70.0
+patrol_range = 170.0
+
+[node name="Enemy2" parent="." instance=ExtResource("5_enemy")]
+position = Vector2(880, 518)
+enemy_type = "KARA_KURT"
+speed = 75.0
+
+[node name="Enemy3" parent="." instance=ExtResource("5_enemy")]
+position = Vector2(1140, 380)
+enemy_type = "KARA_RUH"
+speed = 70.0
+patrol_range = 130.0
+
+[node name="Enemy4" parent="." instance=ExtResource("5_enemy")]
+position = Vector2(1520, 510)
+enemy_type = "HORTLAK"
+speed = 74.0
+patrol_range = 160.0
+
+[node name="Enemy5" parent="." instance=ExtResource("5_enemy")]
+position = Vector2(2160, 370)
+enemy_type = "KARA_RUH"
+speed = 75.0
+patrol_range = 150.0
+
+[node name="Enemy6" parent="." instance=ExtResource("5_enemy")]
+position = Vector2(2660, 510)
+enemy_type = "HORTLAK"
+speed = 76.0
+patrol_range = 180.0
+
+[node name="Enemy7" parent="." instance=ExtResource("5_enemy")]
+position = Vector2(3060, 518)
+enemy_type = "KARA_KURT"
+speed = 80.0
+
+[node name="Enemy8" parent="." instance=ExtResource("5_enemy")]
+position = Vector2(3600, 320)
+enemy_type = "KARA_RUH"
+speed = 75.0
+patrol_range = 160.0
+
+[node name="Enemy9" parent="." instance=ExtResource("5_enemy")]
+position = Vector2(4240, 510)
+enemy_type = "HORTLAK"
+speed = 78.0
+patrol_range = 180.0
+
+[node name="Enemy10" parent="." instance=ExtResource("5_enemy")]
+position = Vector2(4720, 518)
+enemy_type = "KURT_OKCU"
+speed = 70.0
+
+[node name="Enemy11" parent="." instance=ExtResource("5_enemy")]
+position = Vector2(5100, 370)
+enemy_type = "KARA_RUH"
+speed = 75.0
+patrol_range = 150.0
+
+[node name="Enemy12" parent="." instance=ExtResource("5_enemy")]
+position = Vector2(5480, 510)
+enemy_type = "HORTLAK"
+speed = 80.0
+patrol_range = 150.0
+
+[node name="Boss" parent="." instance=ExtResource("4_boss")]
+position = Vector2(6780, 455)
+boss_name = "Albastı"
+speed = 140.0
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(100, 480)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MapButton" type="Button" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 65.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 18
+text = "Map / Harita"

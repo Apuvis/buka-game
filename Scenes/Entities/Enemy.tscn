@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://u3s6cgcbryof"]
+
+[ext_resource type="Script" uid="uid://1fmljwgwei30" path="res://Scripts/Entities/enemy.gd" id="1_enemy"]
+[ext_resource type="Texture2D" path="res://Assets/Characters/Enemies/Hortlak/Hortlak_Sheet.png" id="2_hortlak"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enemy"]
+size = Vector2(34, 52)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=475531554]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_enemy")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1942598932]
+texture_filter = 1
+position = Vector2(0, -10)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("2_hortlak")
+hframes = 6
+vframes = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=123336897]
+shape = SubResource("RectangleShape2D_enemy")
+
+[node name="LedgeCheck" type="RayCast2D" parent="." unique_id=1473885577]
+position = Vector2(-18, 0)
+target_position = Vector2(0, 44)
+
+[node name="WallCheck" type="RayCast2D" parent="." unique_id=37230918]
+target_position = Vector2(-24, 0)

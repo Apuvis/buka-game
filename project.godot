@@ -1,0 +1,48 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Buka"
+run/main_scene="uid://bljpj3d6nhf0y"
+config/features=PackedStringArray("4.7", "C#", "Forward Plus")
+config/icon="res://Assets/UI/app_icon.png"
+config/windows_native_icon="res://Assets/UI/app_icon.ico"
+
+[audio]
+
+buses/default_bus_layout="uid://dihluyhyfbhxh"
+
+[autoload]
+
+GlobalState="*res://Scripts/Core/global_state.gd"
+MusicManager="*res://Scripts/Core/music_manager.gd"
+InputManager="*res://Scripts/Core/input_manager.gd"
+SfxManager="*res://Scripts/Core/sfx_manager.gd"
+
+[display]
+
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[dotnet]
+
+project/assembly_name="bUKA"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+rendering_device/driver.windows="d3d12"
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
